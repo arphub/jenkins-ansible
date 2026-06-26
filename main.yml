@@ -1,0 +1,24 @@
+---
+- name: Mac Devops practice
+  hosts: webservers
+
+  vars: 
+    application_name: devops_app
+    app_environment: dev
+
+  tasks:
+   
+    - name: create a test directory
+      file:
+         path: /tmp/powerlog
+         state: directory
+
+    - name: Deploy index file using template
+      template:
+          src: index.html.j2
+          dest: /tmp/devops-demo/index.html
+
+    - name: print success message
+      debug:
+         msg: "Deployment completed successfully"
+
